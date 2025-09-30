@@ -83,7 +83,7 @@ const FloatingDockMobile = ({ items, className }) => {
               initial={{ opacity: 0, y: 50, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 50, scale: 0.8 }}
-              className="pointer-events-auto absolute -top-60 left-1/2 -translate-x-1/2 rounded-xl border bg-background/80 p-2 shadow-2xl backdrop-blur-md"
+              className="pointer-events-auto absolute -top-60 left-1/2 -translate-x-1/2 rounded-xl border bg-background/80 p-2 shadow-2xl backdrop-blur-md z-20"
             >
               <div className="flex flex-col gap-1">
                 {items.map(renderItem)}
