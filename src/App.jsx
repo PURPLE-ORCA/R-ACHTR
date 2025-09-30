@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './components/ui/table'
 import { Badge } from './components/ui/badge'
+import AddStudentPage from './pages/AddStudentPage'
 
-function App() {
+function StudentsPage() {
   const [students, setStudents] = useState([])
 
   useEffect(() => {
@@ -91,6 +93,17 @@ function App() {
         </TableBody>
       </Table>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<StudentsPage />} />
+        <Route path="/add-student" element={<AddStudentPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
