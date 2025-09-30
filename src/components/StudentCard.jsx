@@ -28,6 +28,7 @@ export function StudentCard({ student, onUpdate }) {
         .single();
 
       if (fetchError) {
+        console.error('Fetch error details:', fetchError);
         throw new Error('Erreur lors de la récupération du paiement');
       }
 
@@ -38,6 +39,7 @@ export function StudentCard({ student, onUpdate }) {
         .eq('id', currentPayment.id);
 
       if (updateError) {
+        console.error('Update error details:', updateError);
         throw new Error('Erreur lors de la validation du paiement');
       }
 
@@ -53,6 +55,7 @@ export function StudentCard({ student, onUpdate }) {
         });
 
       if (createError) {
+        console.error('Create error details:', createError);
         throw new Error('Erreur lors de la création du prochain paiement');
       }
 
@@ -80,6 +83,7 @@ export function StudentCard({ student, onUpdate }) {
         .eq('id', student.id);
 
       if (error) {
+        console.error('Cancel error details:', error);
         throw new Error('Erreur lors de l\'annulation de l\'élève');
       }
 
