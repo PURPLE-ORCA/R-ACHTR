@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { format, addMonths } from 'date-fns';
@@ -106,6 +106,8 @@ const monthlyFeeOptions = [
 ];
 
 const AddStudentPageForm = ({ student, onSuccess }) => {
+  const [submissionError, setSubmissionError] = useState(null);
+
   const form = useForm({
     resolver: zodResolver(addStudentFormSchema),
     defaultValues: {
@@ -172,7 +174,7 @@ const AddStudentPageForm = ({ student, onSuccess }) => {
 
     } catch (error) {
       console.error('Form submission error:', error);
-      // You can add toast notifications or other error handling here
+      setSubmissionError(error.message || 'Erreur lors de la création de l\'élève');
       throw error; // Re-throw to let react-hook-form handle the error
     }
   };
@@ -366,6 +368,13 @@ const AddStudentPageForm = ({ student, onSuccess }) => {
           </Button>
         </form>
       </Form>
+
+      {/* Error Display */}
+      {submissionError && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-md">
+          <p className="text-red-600 text-sm">{submissionError}</p>
+        </div>
+      )}
     </div>
   );
 };

@@ -8,6 +8,46 @@ export function useStudents() {
 
   useEffect(() => {
     fetchStudents();
+
+    // Set up real-time subscriptions for students table
+    const studentsChannel = supabase
+      .channel('public:students')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'students'
+        },
+        (payload) => {
+          console.log('Students table change:', payload);
+          fetchStudents();
+        }
+      )
+      .subscribe();
+
+    // Set up real-time subscriptions for payments table
+    const paymentsChannel = supabase
+      .channel('public:payments')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'payments'
+        },
+        (payload) => {
+          console.log('Payments table change:', payload);
+          fetchStudents();
+        }
+      )
+      .subscribe();
+
+    // Cleanup subscriptions on unmount
+    return () => {
+      studentsChannel.unsubscribe();
+      paymentsChannel.unsubscribe();
+    };
   }, []);
 
   const fetchStudents = async () => {
