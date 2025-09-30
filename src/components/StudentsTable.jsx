@@ -116,7 +116,7 @@ export function StudentsTable({ students, onStudentUpdate }) {
             >
               <TableCell className="font-medium">{student.full_name}</TableCell>
               <TableCell>{student.grade}</TableCell>
-              <TableCell>{student.monthly_fee}€</TableCell>
+              <TableCell>{student.monthly_fee} DH</TableCell>
               <TableCell>
                 {student.nextPayment ? formatDate(student.nextPayment.due_date) : '-'}
               </TableCell>

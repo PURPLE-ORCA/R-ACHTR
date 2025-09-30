@@ -17,14 +17,13 @@ export function Dashboard({ overdue, dueSoon, current }) {
             En Retard ({overdue.length})
           </TabsTrigger>
           <TabsTrigger value="due-soon">
-            Échéance Prochaine ({dueSoon.length})
+            Échéance  ({dueSoon.length})
           </TabsTrigger>
           <TabsTrigger value="current">
             Actuel ({current.length})
           </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="overdue" className="mt-6">
+        <TabsContent value="overdue">
           <div>
             <h2 className="text-lg font-semibold mb-4 text-black">
               En Retard
@@ -39,8 +38,7 @@ export function Dashboard({ overdue, dueSoon, current }) {
             )}
           </div>
         </TabsContent>
-
-        <TabsContent value="due-soon" className="mt-6">
+        <TabsContent value="due-soon">
           <div>
             <h2 className="text-lg font-semibold mb-4 text-black">
               Échéance Prochaine
@@ -55,8 +53,7 @@ export function Dashboard({ overdue, dueSoon, current }) {
             )}
           </div>
         </TabsContent>
-
-        <TabsContent value="current" className="mt-6">
+        <TabsContent value="current">
           <div>
             <h2 className="text-lg font-semibold mb-4 text-black">
               Actuel
