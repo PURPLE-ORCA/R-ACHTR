@@ -6,9 +6,6 @@ export function Dashboard({ overdue, dueSoon, current }) {
     <>
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-black">Dashboard</h1>
-        <p className="text-muted-foreground">
-          Track student payments at a glance
-        </p>
       </div>
 
       <Tabs defaultValue="overdue" className="w-full">
@@ -32,8 +29,8 @@ export function Dashboard({ overdue, dueSoon, current }) {
               <StudentGrid students={overdue} />
             ) : (
               <div className="text-center py-8 text-muted-foreground">
-                <p>No overdue payments</p>
-                <p className="text-sm mt-1">All students are up to date!</p>
+                <p>Aucun paiement en retard</p>
+                <p className="text-sm mt-1">Tout est à jour</p>
               </div>
             )}
           </div>
@@ -47,8 +44,8 @@ export function Dashboard({ overdue, dueSoon, current }) {
               <StudentGrid students={dueSoon} />
             ) : (
               <div className="text-center py-8 text-muted-foreground">
-                <p>No payments due soon</p>
-                <p className="text-sm mt-1">No payments are due within 7 days</p>
+                <p>Aucun paiement à venir</p>
+                <p className="text-sm mt-1">Aucun paiement n'est dû dans les 7 jours</p>
               </div>
             )}
           </div>

@@ -103,8 +103,8 @@ export function StudentsTable({ students, onStudentUpdate }) {
           <TableRow className="border-b">
             <TableHead className="text-left font-semibold">Nom</TableHead>
             <TableHead className="text-left font-semibold">Classe</TableHead>
-            <TableHead className="text-left font-semibold">Montant du Paiement</TableHead>
-            <TableHead className="text-left font-semibold">Date d'Échéance</TableHead>
+            <TableHead className="text-left font-semibold">Montant</TableHead>
+            <TableHead className="text-left font-semibold">Date</TableHead>
             <TableHead className="text-left font-semibold">Statut</TableHead>
             <TableHead className="text-left font-semibold">Actions</TableHead>
           </TableRow>
