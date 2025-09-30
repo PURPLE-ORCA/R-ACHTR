@@ -41,7 +41,10 @@ export function StudentsTable({ students, onStudentUpdate }) {
   };
 
   const handleMarkPaid = async (student) => {
-    if (!student.nextPayment) return;
+    if (!student.nextPayment || !student.nextPayment.id) {
+      console.error('Invalid payment data:', student.nextPayment);
+      return;
+    }
 
     setLoading(true);
     try {

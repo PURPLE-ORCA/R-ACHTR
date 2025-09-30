@@ -66,6 +66,7 @@ export function useStudents() {
           joined_on,
           is_canceled,
           payments (
+            id,
             due_date,
             paid_at
           )
