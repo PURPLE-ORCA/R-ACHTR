@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { DashboardPage } from './pages/DashboardPage'
 import AddStudentPage from './pages/AddStudentPage'
-import StudentsPage from './pages/StudentsPage'
+import { StudentsPage } from './pages/StudentsPage'
 import NavigationDock from './components/NavigationDock'
 
 function App() {
